@@ -1,0 +1,37 @@
+.header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 32px; background: var(--superficie);
+  border-bottom: 1px solid var(--linea);
+  position: sticky; top: 0; z-index: 10; min-height: 68px;
+}
+.derecha { margin-left: auto; display: flex; align-items: center; gap: 22px; min-width: 0; }
+.campana { position: relative; display: grid; place-items: center; width: 36px; height: 36px; color: var(--acento); }
+.campana svg { width: 24px; height: 24px; }
+.insignia {
+  position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 99px; background: #e5383b; color: #fff; font-size: 11px; font-weight: 700;
+  display: grid; place-items: center; line-height: 1;
+}
+.usuario { display: flex; align-items: center; gap: 10px; font-weight: 600; min-width: 0; }
+.nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.usuario > svg { width: 18px; height: 18px; color: var(--acento); }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--marino); color: #fff;
+  display: grid; place-items: center; font-size: 14px; font-weight: 600;
+}
+.menu {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; background: none;
+  border: 0; border-radius: 8px; padding: 8px;
+}
+.menu span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--acento); }
+.menu:hover { background: var(--acento-claro); }
+
+@media (max-width: 860px) {
+  .header { padding: 10px 14px; }
+}
+
+@media (max-width: 480px) {
+  .derecha { gap: 12px; }
+  .nombre { max-width: 110px; font-size: 14px; }
+  .avatar { width: 34px; height: 34px; font-size: 13px; }
+}

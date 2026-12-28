@@ -1,0 +1,33 @@
+.shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+.main { display: flex; flex-direction: column; min-width: 0; }
+.content { padding: 24px 32px 56px; width: 100%; }
+.error {
+  background: var(--peligro-fondo); color: var(--peligro);
+  border: 1px solid var(--peligro); padding: 16px; border-radius: 8px;
+  display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.error button { background: var(--peligro); color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; }
+.aviso {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  max-width: calc(100vw - 28px); text-align: center;
+  background: var(--marino); color: #fff; padding: 11px 20px; border-radius: 8px;
+  font-weight: 500; pointer-events: none; box-shadow: 0 8px 24px rgba(15, 25, 50, 0.3); z-index: 60;
+}
+.aviso:empty { display: none; }
+
+@media (max-width: 1100px) {
+  .content { padding: 20px 20px 48px; }
+}
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .content { padding: 16px 14px 48px; }
+}
+@media (max-width: 480px) {
+  .content { padding: 12px 10px 40px; }
+}
+
+/* Menú de tres rayas en escritorio: oculta/muestra el sidebar */
+@media (min-width: 861px) {
+  .colapsado { grid-template-columns: minmax(0, 1fr); }
+  .colapsado > :first-child { display: none; }
+}
