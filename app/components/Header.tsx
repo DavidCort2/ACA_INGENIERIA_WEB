@@ -1,16 +1,14 @@
 import styles from "../css/Header.module.css";
-import { IconBell, IconChevronAbajo } from "./Dashboard";
 
 interface Props {
   usuario: string;
-  alertas: number; // equipos inactivos
+  onSalir: () => void;
   onMenu: () => void;
 }
 
 const iniciales = (n: string) => n.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
 
-export default function Header({ usuario, alertas, onMenu }: Props) {
-  const texto = alertas === 1 ? "1 equipo inactivo" : `${alertas} equipos inactivos`;
+export default function Header({ usuario, onSalir, onMenu }: Props) {
   return (
     <header className={styles.header}>
       <button className={styles.menu} onClick={onMenu} aria-label="Abrir menú">
@@ -20,8 +18,8 @@ export default function Header({ usuario, alertas, onMenu }: Props) {
         <div className={styles.usuario}>
           <span className={styles.avatar}>{iniciales(usuario)}</span>
           <span className={styles.nombre}>{usuario}</span>
-          <IconChevronAbajo />
         </div>
+        <button className={styles.salir} onClick={onSalir}>Cerrar sesión</button>
       </div>
     </header>
   );

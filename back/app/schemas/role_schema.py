@@ -1,0 +1,8 @@
+from pydantic import BaseModel, ConfigDict
+
+
+class RoleRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id_rol: int
+    nombre: str

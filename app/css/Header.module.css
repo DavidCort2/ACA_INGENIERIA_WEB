@@ -19,6 +19,11 @@
   width: 40px; height: 40px; border-radius: 50%; background: var(--marino); color: #fff;
   display: grid; place-items: center; font-size: 14px; font-weight: 600;
 }
+.salir {
+  border: 1px solid var(--linea); border-radius: 7px; background: var(--superficie);
+  padding: 8px 12px; color: var(--acento); font-weight: 600;
+}
+.salir:hover { background: var(--acento-claro); }
 .menu {
   display: flex; flex-direction: column; justify-content: center; gap: 5px; background: none;
   border: 0; border-radius: 8px; padding: 8px;
@@ -34,4 +39,5 @@
   .derecha { gap: 12px; }
   .nombre { max-width: 110px; font-size: 14px; }
   .avatar { width: 34px; height: 34px; font-size: 13px; }
+  .salir { padding: 7px 9px; font-size: 13px; }
 }

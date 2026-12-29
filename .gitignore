@@ -12,10 +12,16 @@
 
 # testing
 /coverage
+.pytest_cache/
 
 # next.js
 /.next/
 /out/
+
+# Python
+back/.venv/
+__pycache__/
+*.py[cod]
 
 # production
 /build
@@ -32,6 +38,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.local.example
 
 # vercel
 .vercel
