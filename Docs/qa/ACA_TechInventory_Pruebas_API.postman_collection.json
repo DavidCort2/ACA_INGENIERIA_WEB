@@ -1,0 +1,841 @@
+{
+  "info": {
+    "_postman_id": "0564d128-85f7-4d5e-b4da-02e14e97c024",
+    "name": "ACA_TechInventory_Pruebas_API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61112381",
+    "_collection_link": "https://go.postman.co/collection/61112381-0564d128-85f7-4d5e-b4da-02e14e97c024?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "01 - Verificar estado del backend",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El backend responde con HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"El estado del backend es OK\", function () {",
+              "    pm.expect(pm.response.json().status).to.eql(\"ok\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/health",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Listar equipos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Consulta de equipos responde HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La respuesta es una lista\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Iniciar sesión y obtener token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "",
+              "pm.test(\"Inicio de sesión exitoso\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Se recibió el token de acceso\", function () {",
+              "    pm.expect(data.access_token).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.collectionVariables.set(\"token\", data.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"admin@inventario.com\",\r\n  \"password\": \"{{password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/auth/login",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Listar equipos sin autenticación",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El acceso sin token devuelve HTTP 401\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"El sistema informa que requiere autenticacion\", function () {",
+              "    pm.expect(pm.response.json().detail).to.eql(\"Se requiere autenticación.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Consultar usuario autenticado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "",
+              "pm.test(\"Consulta de usuario devuelve HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"El usuario está autenticado y activo\", function () {",
+              "    pm.expect(data.id_usuario).to.exist;",
+              "    pm.expect(data.activo).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"El usuario tiene un rol asignado\", function () {",
+              "    pm.expect(data.rol.nombre).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/auth/me",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Cerrar sesión",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El cierre de sesión devuelve HTTP 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});",
+              "",
+              "pm.test(\"El cierre de sesión no devuelve contenido\", function () {",
+              "    pm.expect(pm.response.text()).to.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/auth/logout",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Consultar usuario sin autenticación",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/auth/me",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Listar categorías",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"La consulta de categorías responde HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La respuesta es una lista\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/categorias",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "categorias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Consultar categorías sin autenticación",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/categorias",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "categorias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Listar equipos autenticado",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Listar equipos sin autenticación",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Consultar usuario con token inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El sistema rechaza el token inválido\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"El sistema informa que la autenticación es inválida\", function () {",
+              "    pm.expect(pm.response.json().detail).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_17re}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/auth/me",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Buscar un equipo que no existe.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"La búsqueda responde HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La búsqueda devuelve una lista vacía\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\").that.is.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14 - Consultar categorías con parámetro q",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"La consulta de categorías responde HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La respuesta contiene una lista de categorías\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/categorias?q=CATEGORIA_INEXISTENTE_999",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "categorias"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "CATEGORIA_INEXISTENTE_999"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Consultar categorías sin autenticación",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"La consulta sin autenticación responde HTTP 401\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"El sistema solicita autenticación\", function () {",
+              "    pm.expect(pm.response.json().detail).to.eql(\"Se requiere autenticación.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/categorias",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "categorias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "16 - Actualizar equipo (PATCH)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"ubicacion\": \"Laboratorio de pruebas - Piso 4\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos/1",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "17 - Registrar equipo de prueba (POST)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"codigo\": \"EQ-POSTMAN-2027-001\",\r\n  \"nombre\": \"Equipo de prueba Postman\",\r\n  \"marca\": \"Dell\",\r\n  \"serial\": \"SN-POSTMAN-2027-001\",\r\n  \"ubicacion\": \"Oficina de pruebas - Piso 3\",\r\n  \"estado\": \"DISPONIBLE\",\r\n  \"id_categoria\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "18 - Eliminar equipo de prueba (DELETE)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://aca-ingenieria-web.onrender.com/api/v1/equipos/1",
+          "protocol": "https",
+          "host": [
+            "aca-ingenieria-web",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "equipos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "auth_secret_17re",
+      "secret": true
+    }
+  ]
+}
